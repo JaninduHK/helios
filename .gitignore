@@ -1,0 +1,51 @@
+# ---- Secrets: never commit keys, certificates or environment files ----
+.env
+.env.*
+!.env.example
+secrets/
+certs/
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+*.p12
+secrets.h
+# The test signing key pair is public on purpose (shared test vectors)
+!shared/schemas/examples/test_ops_signing.key.pem
+!shared/schemas/examples/test_ops_signing.pub.pem
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.db
+
+# ---- Data and experiments (rebuilt by scripts) ----
+data/raw/
+data/derived/
+mlruns/
+mlartifacts/
+results.csv
+
+# ---- Firmware ----
+.pio/
+
+# ---- Dashboard ----
+node_modules/
+dist/
+
+# ---- OS and editors ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
