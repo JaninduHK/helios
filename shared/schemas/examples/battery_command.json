@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "cmd_id": "c-b07e22",
+  "device_id": "dev-24A1B2C3D4E5",
+  "slots": [
+    {
+      "start": 1796700600,
+      "charge_kw": 250.0,
+      "discharge_kw": 0.0
+    },
+    {
+      "start": 1796701500,
+      "charge_kw": 250.0,
+      "discharge_kw": 0.0
+    },
+    {
+      "start": 1796733000,
+      "charge_kw": 0.0,
+      "discharge_kw": 400.0
+    }
+  ],
+  "start": 1796700600,
+  "end": 1796736600,
+  "issued_at": 1796699900,
+  "seq": 1043,
+  "priority": "normal",
+  "key_id": "ops-test",
+  "sig": "MEYCIQDA/KWKxAhODSLDT9X7qQaHuDJNwAGe3dORbTIkd+Uw2AIhAIaWWXwCiMX9wHWv8fqe4PC9hRcokgBw5rv1C7ZbauuF"
+}

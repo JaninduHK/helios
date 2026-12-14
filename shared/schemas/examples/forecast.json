@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "plant_id": "P0017",
+  "target": "solar",
+  "issued_at": "2026-12-05T12:30:00Z",
+  "slot_minutes": 15,
+  "model_version": "smart_persistence@2026-12-05",
+  "slots": [
+    {
+      "start": "2026-12-06T03:30:00Z",
+      "p10": 210,
+      "p50": 260,
+      "p90": 300,
+      "curtail_prob": 0.7,
+      "limit_pct_if_curtailed": 60
+    }
+  ]
+}

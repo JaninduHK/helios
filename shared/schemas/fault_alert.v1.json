@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/fault_alert.v1.json",
+  "title": "Fault alert",
+  "description": "C2 output.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^dev-[0-9A-F]{12}$"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fault_type": {
+      "enum": [
+        "normal",
+        "partial_shading",
+        "pv_open_circuit",
+        "inverter_igbt_fault",
+        "feedback_sensor_fault",
+        "power_tracking_controller_fault"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "active_limit_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "explanation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "signal": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "signal",
+          "effect"
+        ]
+      }
+    },
+    "model_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "v",
+    "device_id",
+    "ts",
+    "fault_type",
+    "confidence",
+    "active_limit_pct",
+    "explanation",
+    "model_version"
+  ]
+}

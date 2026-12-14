@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "cmd_id": "c-7f3a91",
+  "device_id": "dev-24A1B2C3D4E5",
+  "limit_pct": 70,
+  "start": 1796700600,
+  "end": 1796722200,
+  "issued_at": 1796699900,
+  "seq": 1042,
+  "priority": "normal",
+  "key_id": "ops-test",
+  "sig": "MEUCIQDhqnEIRjN9rBOgYvFeSH/Yby8q+efCNkmxJecvOOVJzQIgBjm0Lz4Y/qjMvtg9XMNn1zm3EDtdigNzcdJmipMxT74="
+}

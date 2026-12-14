@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/limit_command.v1.json",
+  "title": "Signed limit command",
+  "description": "Published on devices/<device_id>/cmd/limit. Signature: see README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "cmd_id": {
+      "type": "string",
+      "pattern": "^c-[0-9a-f]{4,32}$"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^dev-[0-9A-F]{12}$"
+    },
+    "limit_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "issued_at": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "priority": {
+      "enum": [
+        "normal",
+        "emergency"
+      ]
+    },
+    "key_id": {
+      "type": "string"
+    },
+    "sig": {
+      "type": "string",
+      "contentEncoding": "base64"
+    }
+  },
+  "required": [
+    "v",
+    "cmd_id",
+    "device_id",
+    "limit_pct",
+    "start",
+    "end",
+    "issued_at",
+    "seq",
+    "priority",
+    "key_id",
+    "sig"
+  ]
+}

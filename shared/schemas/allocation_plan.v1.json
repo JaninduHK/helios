@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/allocation_plan.v1.json",
+  "title": "Curtailment plan",
+  "description": "C1 allocation; the bridge turns approved slots into limit commands.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "risk_level": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "superseded"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "required_mw": {
+            "type": "number",
+            "minimum": 0
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "plant_id": {
+                  "type": "string",
+                  "pattern": "^P[0-9]{4,6}$"
+                },
+                "limit_pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "expected_loss_lkr": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "plant_id",
+                "limit_pct"
+              ]
+            }
+          }
+        },
+        "required": [
+          "start",
+          "required_mw",
+          "limits"
+        ]
+      }
+    },
+    "fairness": {
+      "type": "object",
+      "properties": {
+        "jain_index": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "required": [
+    "v",
+    "plan_id",
+    "created_at",
+    "risk_level",
+    "status",
+    "method",
+    "slots"
+  ]
+}

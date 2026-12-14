@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/hello.v1.json",
+  "title": "Device hello",
+  "description": "Published once on connect on devices/<device_id>/hello. The bridge trusts the topic, not device_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^dev-[0-9A-F]{12}$"
+    },
+    "fw_version": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "inverter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maker": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "rated_w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sunspec_models": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "maker",
+        "model",
+        "serial"
+      ]
+    },
+    "has_battery": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "v",
+    "device_id",
+    "fw_version",
+    "ts",
+    "inverter"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "plan_id": "pl-20261206-01",
+  "created_at": "2026-12-05T12:35:00Z",
+  "risk_level": 0.9,
+  "status": "draft",
+  "method": "lp_fair",
+  "slots": [
+    {
+      "start": "2026-12-06T04:30:00Z",
+      "required_mw": 180.0,
+      "limits": [
+        {
+          "plant_id": "P0017",
+          "limit_pct": 62.5,
+          "expected_loss_lkr": 1890
+        },
+        {
+          "plant_id": "P0021",
+          "limit_pct": 64.0,
+          "expected_loss_lkr": 15400
+        }
+      ]
+    }
+  ],
+  "fairness": {
+    "jain_index": 0.97
+  }
+}

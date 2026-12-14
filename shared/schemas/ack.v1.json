@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/ack.v1.json",
+  "title": "Command acknowledgement",
+  "description": "Device reply to every command on devices/<device_id>/ack.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "cmd_id": {
+      "type": "string"
+    },
+    "accepted": {
+      "type": "boolean"
+    },
+    "reason": {
+      "enum": [
+        "ok",
+        "duplicate",
+        "wrong_device",
+        "bad_signature",
+        "stale_or_future",
+        "replay",
+        "out_of_range",
+        "bad_window",
+        "too_long",
+        "rate_limit",
+        "off_schedule",
+        "anomaly"
+      ]
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 1600000000
+    }
+  },
+  "required": [
+    "v",
+    "cmd_id",
+    "accepted",
+    "reason",
+    "ts"
+  ]
+}

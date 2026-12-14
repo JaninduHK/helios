@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/telemetry.v1.json",
+  "title": "Device telemetry",
+  "description": "Published every telemetry_interval_s on devices/<device_id>/telemetry (QoS 0).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "ac_power_w": {
+      "type": "number"
+    },
+    "ac_voltage_v": {
+      "type": "number"
+    },
+    "frequency_hz": {
+      "type": "number"
+    },
+    "dc_voltage_v": {
+      "type": "number"
+    },
+    "dc_current_a": {
+      "type": "number"
+    },
+    "phase_power_w": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3
+    },
+    "active_limit_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "limit_cmd_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "soc_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "battery_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "+ discharge, - charge"
+    },
+    "inverter_status": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "NORMAL",
+        "HOLD",
+        "OFFLINE",
+        "FAULT"
+      ]
+    }
+  },
+  "required": [
+    "v",
+    "ts",
+    "ac_power_w",
+    "active_limit_pct",
+    "state"
+  ]
+}

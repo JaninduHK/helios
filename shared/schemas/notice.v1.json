@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/notice.v1.json",
+  "title": "Curtailment notice",
+  "description": "Shown to plant owners and read by C4.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "plant_id": {
+      "type": "string",
+      "pattern": "^P[0-9]{4,6}$"
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "expected_limit_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "v",
+    "plant_id",
+    "window_start",
+    "window_end",
+    "probability",
+    "expected_limit_pct",
+    "sent_at"
+  ]
+}

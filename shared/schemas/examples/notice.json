@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "plant_id": "P0017",
+  "window_start": "2026-12-06T03:30:00Z",
+  "window_end": "2026-12-06T09:30:00Z",
+  "probability": 0.7,
+  "expected_limit_pct": 60,
+  "plan_id": "pl-20261206-01",
+  "sent_at": "2026-12-05T12:40:00Z"
+}

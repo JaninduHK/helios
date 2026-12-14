@@ -1,0 +1,7 @@
+certs/
+*.key
+firmware/src/secrets.h
+*.db
+.venv/
+__pycache__/
+.pio/

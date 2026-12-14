@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "device_id": "dev-24A1B2C3D4E5",
+  "ts": "2026-12-06T06:10:00Z",
+  "fault_type": "partial_shading",
+  "confidence": 0.86,
+  "active_limit_pct": 70,
+  "explanation": [
+    {
+      "signal": "dc_current_a",
+      "effect": "dropped 31% below the level expected at this limit"
+    },
+    {
+      "signal": "dc_voltage_v",
+      "effect": "unchanged, which points to shading rather than curtailment"
+    }
+  ],
+  "model_version": "aware-baseline@0.1"
+}

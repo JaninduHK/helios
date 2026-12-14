@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ts": 1796699950,
+  "cmd_id": "c-7f3a91",
+  "reason": "replay",
+  "anomaly_score": null,
+  "detail": "seq 1042 <= last accepted 1042"
+}

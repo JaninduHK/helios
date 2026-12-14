@@ -1,0 +1,13 @@
+{
+  "note": "Test key only. Device firmware and Python must produce these canonical strings byte for byte and verify these signatures.",
+  "limit": {
+    "canonical": "v1|c-7f3a91|dev-24A1B2C3D4E5|70|1796700600|1796722200|1796699900|1042|normal|ops-test",
+    "sig_b64": "MEUCIQDhqnEIRjN9rBOgYvFeSH/Yby8q+efCNkmxJecvOOVJzQIgBjm0Lz4Y/qjMvtg9XMNn1zm3EDtdigNzcdJmipMxT74="
+  },
+  "battery": {
+    "slots_text": "1796700600,250.000,0.000;1796701500,250.000,0.000;1796733000,0.000,400.000",
+    "slots_sha256": "81883f5c09e0fe59cf4e31c314e501eebf5dd48ebc8fa176e830c4e3ec31e760",
+    "canonical": "v1b|c-b07e22|dev-24A1B2C3D4E5|81883f5c09e0fe59cf4e31c314e501eebf5dd48ebc8fa176e830c4e3ec31e760|1796700600|1796736600|1796699900|1043|normal|ops-test",
+    "sig_b64": "MEYCIQDA/KWKxAhODSLDT9X7qQaHuDJNwAGe3dORbTIkd+Uw2AIhAIaWWXwCiMX9wHWv8fqe4PC9hRcokgBw5rv1C7ZbauuF"
+  }
+}

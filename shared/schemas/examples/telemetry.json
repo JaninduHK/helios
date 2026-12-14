@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "ts": 1796700605,
+  "ac_power_w": 3480,
+  "ac_voltage_v": 231.2,
+  "frequency_hz": 50.01,
+  "dc_voltage_v": 612.4,
+  "dc_current_a": 5.9,
+  "phase_power_w": [
+    1160,
+    1158,
+    1162
+  ],
+  "active_limit_pct": 70,
+  "limit_cmd_id": "c-7f3a91",
+  "soc_pct": null,
+  "battery_power_w": null,
+  "inverter_status": "MPPT_LIMITED",
+  "state": "NORMAL"
+}

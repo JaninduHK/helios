@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "device_id": "dev-24A1B2C3D4E5",
+  "fw_version": "0.1.0",
+  "ts": 1796699000,
+  "inverter": {
+    "maker": "SLIIT-RP",
+    "model": "SIM-5K-3P",
+    "serial": "SIM-INV-0001",
+    "rated_w": 5000,
+    "sunspec_models": [
+      1,
+      103,
+      123
+    ]
+  },
+  "has_battery": false
+}

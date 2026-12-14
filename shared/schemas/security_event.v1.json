@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/security_event.v1.json",
+  "title": "Security event",
+  "description": "Published on devices/<device_id>/security when a command is rejected or looks anomalous.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 1600000000
+    },
+    "cmd_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "wrong_device",
+        "bad_signature",
+        "stale_or_future",
+        "replay",
+        "out_of_range",
+        "bad_window",
+        "too_long",
+        "rate_limit",
+        "off_schedule",
+        "anomaly"
+      ]
+    },
+    "anomaly_score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "detail": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "v",
+    "ts",
+    "reason"
+  ]
+}
