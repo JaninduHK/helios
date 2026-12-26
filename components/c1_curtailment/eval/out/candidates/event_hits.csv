@@ -1,0 +1,7 @@
+event,days,watch,cut_likely,blackout,observed_flag,max_prob,peak_required_mw
+rooftop_off_2025_04,9,9,2,True,5,0.813,828.4181679819557
+rooftop_off_2026_04,10,9,6,False,9,0.99,905.1858580424552
+vesak_2026,2,2,2,False,2,0.949,1415.0562849622177
+poson_2026,1,1,1,False,1,0.845,589.7170664640848
+rooftop_off_2026_08,4,4,4,False,4,0.962,790.4147744124898
+blackout_2026_10,7,3,1,True,1,0.994,1423.0910403387081

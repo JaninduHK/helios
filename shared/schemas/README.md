@@ -13,6 +13,7 @@ with `make models`; never edit the generated models.
 | `limit_command.v1.json` | `devices/<id>/cmd/limit` | bridge → device |
 | `battery_command.v1.json` | `devices/<id>/cmd/battery` | bridge → device |
 | `forecast.v1.json` | `forecasts` table, API | C1 → C4, dashboard |
+| `forecast_scenarios.v1.json` | storage / API not fixed yet (with C1-5) | C1 → C4 |
 | `allocation_plan.v1.json` | `curtailment_plans` + `allocations`, API | C1 → bridge, dashboard |
 | `notice.v1.json` | `notices` table, API | C1 → owners, C4 |
 | `fault_alert.v1.json` | `fault_alerts` table, API | C2 → dashboard |
@@ -54,6 +55,12 @@ byte and verify the signatures. The test key must never be used outside tests.
 `off_schedule` (far from stored day-ahead plan, unless emergency) → `anomaly` (score above threshold).
 A re-delivery of the last accepted command (same `cmd_id` and `seq`) is acknowledged with
 `accepted: true, reason: "duplicate"` and not applied again.
+
+## Best-effort plans
+
+In `allocation_plan.v1`, optional `insufficient: true` means some slot needs a larger cut than the
+plants can give; `shortfall_mw` in that slot is the missing MW. The limits are still valid. Readers
+should show the flag to the operator. Absent = the plan meets the cut.
 
 ## Versioning
 

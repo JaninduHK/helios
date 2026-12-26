@@ -1,0 +1,7 @@
+model,seconds
+smart_persistence,0.11
+calendar_week,0.1
+persistence,0.11
+hist_avg,0.1
+empirical_quantiles,0.0
+pucsl_dayahead,0.05

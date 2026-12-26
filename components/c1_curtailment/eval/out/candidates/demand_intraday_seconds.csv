@@ -1,0 +1,6 @@
+model,seconds
+smart_persistence,3.09
+persistence,2.99
+empirical_quantiles,0.01
+gbm_quantile,266.1
+nn_quantile,106.1

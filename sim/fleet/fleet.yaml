@@ -1,0 +1,29 @@
+# Simulated plant fleet (docs/specs/platform.md §9): 40 plants near the weather points.
+# The plants are INVENTED. Sizes follow the spec; tariffs are published rates (sources below).
+seed: 42
+ground: {count: 10, size_kw: [1000, 10000]}
+rooftop: {count: 30, size_kw: [250, 1000]}
+battery_share_rooftop: 0.3        # share of rooftop plants with a battery (assumption; C4 needs some)
+
+# How likely a plant is to sit near each weather point (assumption: rooftops follow population and
+# industry, ground-mounted plants follow the dry zone).
+points:
+  ground:  {hambantota: 4, anuradhapura: 2, puttalam: 2, jaffna: 1, kurunegala: 1}
+  rooftop: {colombo: 8, gampaha: 8, kurunegala: 4, kandy: 4, puttalam: 2, anuradhapura: 2,
+            jaffna: 1, hambantota: 1}
+
+# What each plant is paid, LKR/kWh. `weight` = how common the scheme is in the fleet (assumption).
+tariffs:
+  ground_early:        {lkr_per_kwh: 23.00, type: ground, kw: [1000, 10000], weight: 2}    # CEB: price before competitive bidding
+  ground_bid:          {lkr_per_kwh: 10.00, type: ground, kw: [1000, 10000], weight: 5}    # CEB: price reached by competitive bidding
+  ground_2025:         {lkr_per_kwh: 14.46, type: ground, kw: [1000, 10000], weight: 3}    # Cabinet, June 2025 (Mayer Brown summary)
+  rooftop_year8_20:    {lkr_per_kwh: 15.50, type: rooftop, kw: [0, 1000], weight: 3}       # Soorya Bala Sangramaya, years 8-20 (Ministry of Energy)
+  rooftop_2025_to500:  {lkr_per_kwh: 17.46, type: rooftop, kw: [100, 500], weight: 4}      # Cabinet, June 2025 (Mayer Brown summary)
+  rooftop_2025_to1000: {lkr_per_kwh: 15.49, type: rooftop, kw: [500, 1000], weight: 4}     # Cabinet, June 2025 (Mayer Brown summary)
+  rooftop_2026:        {lkr_per_kwh: 15.81, type: rooftop, kw: [250, 1000], weight: 1}     # PUCSL, August 2026, above 250 kW
+
+# Other fleets, same rules with other counts. Written to plants_<name>.parquet (evaluation only).
+variants:
+  rooftop_heavy:                  # about 85 % rooftop by capacity, like the country (86 %)
+    ground: {count: 2}
+    rooftop: {count: 75}

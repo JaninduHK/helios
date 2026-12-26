@@ -1,0 +1,9 @@
+point,first,last,hours,missing_hours,duplicate_hours,nan_cloud_cover_day0,nan_cloud_cover_day1,nan_cloud_cover_previous_day2_day0,nan_precipitation_day0,nan_precipitation_day1,nan_precipitation_previous_day2_day0,nan_relative_humidity_2m_day0,nan_relative_humidity_2m_day1,nan_relative_humidity_2m_previous_day2_day0,nan_shortwave_radiation_day0,nan_shortwave_radiation_day1,nan_shortwave_radiation_previous_day2_day0,nan_temperature_2m_day0,nan_temperature_2m_day1,nan_temperature_2m_previous_day2_day0
+anuradhapura,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+colombo,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+gampaha,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+hambantota,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+jaffna,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+kandy,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+kurunegala,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473
+puttalam,2023-12-31 19:00:00+00:00,2026-11-27 18:00:00+00:00,25488,0,0,0,449,473,0,449,473,0,449,473,0,449,473,0,449,473

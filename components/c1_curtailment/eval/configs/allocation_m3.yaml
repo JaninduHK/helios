@@ -1,0 +1,8 @@
+# C1-3 (M4) as first reported: the allocation comparison on the M3 surplus (old forecasts).
+# Kept so the thesis can show that the method ranking depended on the forecasts.
+# Needs `make eval C=c1 CONFIG=surplus`. Run: make eval C=c1 CONFIG=allocation_m3
+extends: allocation.yaml
+surplus_run: surplus
+shortfall_diagnosis: true
+sweep_methods: [lp_fair]      # as first reported; the M7 ablations use the main surplus only
+risk_sweep: null

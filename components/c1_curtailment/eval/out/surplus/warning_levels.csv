@@ -1,0 +1,3 @@
+level,rule,cut days hit,hit %,events hit,normal days flagged,false alarm %
+watch,required_mw > 0,17 of 17,100.0,4,170 of 213,79.81220657276995
+cut likely,P50 surplus > 0,12 of 17,70.58823529411765,4,71 of 213,33.33333333333333

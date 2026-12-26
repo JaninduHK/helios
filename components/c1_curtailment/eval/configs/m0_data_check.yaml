@@ -1,0 +1,7 @@
+# M0 data check: quality report + three week plots. Run: make eval C=c1 CONFIG=m0_data_check
+kind: m0_data_check
+dispatch_kinds: [actual, dayahead]     # missing kinds are reported, not an error
+weeks:
+  sunny: auto                          # sunniest 7 days (solar MWh) with no tagged event, rooftop series present
+  holiday: {start: 2026-04-10, days: 7, title: "Sinhala & Tamil New Year 2026 (13-14 Apr)", shade: [[2026-04-13, 2026-04-14, New Year]]}
+  vesak:   {start: 2026-04-27, days: 7, title: "Vesak 2026 week (Poya 1 May, feeder cuts)", shade: [[2026-05-01, 2026-05-02, Vesak]]}

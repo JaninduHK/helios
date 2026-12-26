@@ -1,0 +1,23 @@
+[project]
+name = "helios-ingest"
+version = "0.1.0"
+description = "Ingest PUCSL dispatch, Open-Meteo weather and the Sri Lankan calendar into derived tables."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "helios-common",
+  "pandas>=2.2",
+  "pyarrow>=16",     # parquet tables in data/derived until the DB exists (K3)
+  "requests>=2.32",  # PUCSL and Open-Meteo HTTP APIs
+  "holidays>=0.60",  # Sri Lanka public, bank and Poya holidays
+  "pyyaml>=6",
+]
+
+[project.scripts]
+helios-ingest = "helios_ingest.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helios_ingest"]

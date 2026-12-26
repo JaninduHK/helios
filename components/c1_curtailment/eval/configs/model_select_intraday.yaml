@@ -1,0 +1,27 @@
+# C1-4 (M5): as model_select, for intraday. Chronos-2 is left out: an issue every 15 min means
+# about 23,000 forecasts for the test window. Run: make eval C=c1 CONFIG=model_select_intraday
+kind: calibration_select
+title: intraday forecaster settings
+data: {test_from: 2025-10-01, end: 2026-03-31}
+targets: [solar, demand]
+modes: [intraday]
+forecasters:
+  solar: &f
+    - smart_persistence
+    - {name: gbm_quantile, label: gbm_direct, params: {max_rows: 300000}}
+    - {name: gbm_quantile, label: gbm_base, params: {base: smart_persistence, max_rows: 300000}}
+    - {name: nn_quantile, label: nn_direct, params: &nn {max_rows: 300000, hidden: 64, epochs: 5, weight_decay: 0.1}}
+    - {name: nn_quantile, label: nn_base, params: {<<: *nn, base: smart_persistence}}
+  demand: *f
+quantiles: [0.1, 0.5, 0.9]
+weather_features: [shortwave_radiation, temperature_2m, cloud_cover]
+seed: 42
+aci_gammas: [0.1]
+calibration:
+  method: cqr
+  groups: {day_ahead: [hour_local], intraday: [hour_local, lead_band]}
+  split_by: {demand: day_group}
+  lead_band_slots: [4, 8, 16]
+  min_n: 30
+  update: daily
+  window_days: 60

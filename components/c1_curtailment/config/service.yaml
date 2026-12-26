@@ -1,0 +1,8 @@
+# C1 service settings. Research settings come from the experiment config below,
+# so the service runs exactly the forecasts and the method the thesis reports.
+experiment: candidates        # eval/configs/<name>.yaml: forecasters, calibration, surplus models
+scenario_paths: 200           # day-ahead / intraday draws given to lp_fair_scenario (as in M4)
+replan:
+  min_change_pct: 5           # owner, 2026-12-23: a slot's limits change only if the cut they give
+                              # differs from the newly needed cut by more than this % of fleet capacity
+allocation: {}                # overrides of config/c1.yaml `allocation` (method: lp_fair_scenario)
