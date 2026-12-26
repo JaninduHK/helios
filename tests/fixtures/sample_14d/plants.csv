@@ -1,0 +1,82 @@
+plant_id,plant_name,complex,energy_type,category,is_renewable,technology,fuel,plant_type,capacity_data
+1,Sapu. Station - A,Sapugaskanda,Oil (CEB),Fossil Fuels,False,IC Engines,Furnance Oil,sapugaskanda,64
+3,Old Laxapana,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,53.8
+4,Canyon,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,60
+5,New Laxapana,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,100
+6,Wimalasurendra,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,50
+7,Polpitiya,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,90
+8,Broadlands,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,35
+9,Kotmale,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,201
+10,Victoria,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,210
+11,Randenigala,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,114
+12,Rantambe,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,50
+13,Ukuwela,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,40
+14,Bowathenna,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,40
+15,Upper Kotmale,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,150
+16,Nillambe,Mahaweli Complex,Major Hydro,Renewable,True,,,mahaweli-complex,3.2
+17,Samanalawewa,Samanala Complex,Major Hydro,Renewable,True,,,samanala-complex,120
+18,Kukule,Samanala Complex,Major Hydro,Renewable,True,,,samanala-complex,75
+19,Inginiyagala,Samanala Complex,Major Hydro,Renewable,True,,,samanala-complex,11
+20,Udawalawe,Samanala Complex,Major Hydro,Renewable,True,,,samanala-complex,4
+26,Sapu. Station - B,Sapugaskanda,Oil (CEB),Fossil Fuels,False,,,sapugaskanda,80
+28,Uthuru Janani,CEB Other,Oil (CEB),Fossil Fuels,False,IC Engines,Diesel,ceb-other,24
+29,Power Barge,CEB Other,Oil (CEB),Fossil Fuels,False,IC Engines,Furnance Oil,ceb-other,60
+31,DPP_KPS_Mathu,CEB Other,Oil (CEB),Fossil Fuels,False,IC Engines,Furnance Oil,ceb-other,20
+32,LVPS 1,Lakvijaya,Coal,Fossil Fuels,False,Coal fired Steam Turbines,Coal,lakvijaya,270
+33,LVPS 2,Lakvijaya,Coal,Fossil Fuels,False,Coal fired Steam Turbines,Coal,lakvijaya,270
+34,LVPS 3,Lakvijaya,Coal,Fossil Fuels,False,Coal fired Steam Turbines,Coal,lakvijaya,270
+35,DPP_KPS_Thul,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,10
+36,DPP_KPS_Kolon,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,148.45
+37,ACE Matara,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,23.75
+38,Asia Power,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,30
+39,Sojitz Kelanitissa,IPP Other,Oil (IPP),Fossil Fuels,False,Combined Cycle Plants,Auto Diesel,ipp-other,270
+40,West Coast,IPP Other,Oil (IPP),Fossil Fuels,False,Combined Cycle Plants,Furnance Oil,ipp-other,270
+41,Nothern Power,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,270
+42,ACE-Embilipitiya,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,58.58
+43,VPOWER Hambantota,VPower,Oil (CEB),Fossil Fuels,False,,,vpower,0
+44,VPOWER Valachchenei,VPower,Oil (CEB),Fossil Fuels,False,,,vpower,0
+45,VPOWER Galle,VPower,Oil (CEB),Fossil Fuels,False,,,vpower,0
+47,VPOWER Horona,VPower,Oil (CEB),Fossil Fuels,False,,,vpower,0
+48,Solar Roof Top PV (export) Est.,Solar Roof Top PV (export) Est.,Solar (Estimated),Renewable,True,,,solar-roof-top-pv-export-est,610
+50,Solar Ground Mounted,Solar,Solar,Fossil Fuels,False,,,solar-ground-mounted-2,148
+51,Biomass + W2E6,Biomass + W2E6,Biomass and Waste Heat,Renewable,True,,,biomass-w2e6,0
+53,Minihydro Telemetered,Minihydro Telemetered,Mini Hydro (Telemetered),Renewable,True,,,minihydro-telemetered,421
+54,Minihydro Estimated,Minihydro Estimated,Mini Hydro (Estimated),Renewable,True,,,minihydro-estimated,0
+56,KPS_DPP_HAMBA,CEB Other,Oil (CEB),Fossil Fuels,False,IC Engines,Diesel,ceb-other,30
+57,KCCP,Kelanithissa,Oil (CEB),Fossil Fuels,False,Combined Cycle Plants,Naptha,kelanithissa,153
+58,KCCPS2,Kelanithissa,Oil (CEB),Fossil Fuels,False,Combined Cycle Plants,Auto Diesel,kelanithissa,156
+59,KPS(GT7),Kelanithissa,Oil (CEB),Fossil Fuels,False,Gas Turbines	,Auto Diesel,kelanithissa,115
+60,KPS(GT),Kelanithissa,Oil (CEB),Fossil Fuels,False,Gas Turbines	,Auto Diesel,kelanithissa,64
+61,Wind 1,Wind (Telemetered),Wind,Renewable,True,,,wind-2,0
+62,Stand Alone Diesel Generation,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,0
+65,V Power Pallekale,VPower,Oil (CEB),Fossil Fuels,False,,,vpower,0
+66,30MW DG Hambanthota,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,0
+67,Ace Power Horana,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,0
+68,Solar - Rooftop,Rooftop Solar (Est.),Rooftop Solar (Est.),Renewable,True,,,Rooftop Solar (Estimated),0
+70,Wind CEB,Wind,Wind,Renewable,True,,,win,163
+71,Wind (CEB),CEB Wind (Mannar),Wind,Renewable,True,,,ceb-wind-mannar,100
+73,Mini-Hydro,Mini Hydro,Mini Hydro,Renewable,True,,,mini-hydro-2,422
+74,NCRE Mini Hydro,Mini Hydro,Mini Hydro,Renewable,True,,,mini-hydro-2,0
+75,Solar Power,Ground Mounted Solar,Ground Mounted Solar,Renewable,True,,,ground-mounted-solar-2,30
+76,NCRE Wind1,NCRE Wind,NCRE Wind,Renewable,True,,,ncre-wind-2,163
+77,Dendro and Biomass,Biomass and Waste Heat,Biomass and Waste Heat,Renewable,True,,,biomass-and-waste-heat-2,44.07
+78,Municiple Solid Waste,Biomass and Waste Heat,Biomass and Waste Heat,Renewable,True,,,biomass-and-waste-heat-2,10
+79,Rooftop Solar* (Ordinary),Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,495
+80,Rooftop Solar* (LT Bulk),Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,338
+81,Rooftop Solar* (HT Bulk),Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,104
+85,Uma Oya,Laxapana Complex,Major Hydro,Renewable,True,,,laxapana-complex,120
+86,Sobadhanavi,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,220
+89,Rooftop Solar (LECO),Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,237
+90,IPP waste heat +Biomass,Biomass + W2E6,Biomass and Waste Heat,Renewable,True,,,biomass-w2e6,54
+92,Solar Roof Top,IPP Solar PV (Bulk 1-10MW) Est.,Solar (Estimated),Renewable,True,,,ipp-solar-pv-bulk-1-10mw-est,0
+93,Solar Power NCRE,NCRE,NCRE,Renewable,True,,,ncre-2,0
+94,CEB Sup Power,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,0
+95,IPP Emergency,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,0
+96,ALTAQQA-Pol.,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,0
+97,ALTAQQA-Mahi.,IPP Other,Oil (IPP),Fossil Fuels,False,,,ipp-other,0
+99,Rooftop Solar 1,Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,0
+100,Other Revewable,Rooftop Solar,Rooftop Solar,Renewable,True,,,rooftop-solar-3,0
+101,Lakdhanavi,CEB Other,Oil (CEB),Fossil Fuels,False,,,ceb-other,0
+105,Soalr,Solar,Solar,Fossil Fuels,False,,,solar-ground-mounted-2,0
+106,Wind (IPP),Wind,Wind,Renewable,True,,,win,0
+107,BESS,BESS,BESS,Fossil Fuels,False,,,bess-2,0

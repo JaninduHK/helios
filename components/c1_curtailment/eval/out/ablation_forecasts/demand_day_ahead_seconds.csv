@@ -1,0 +1,4 @@
+model,seconds
+nn_quantile,26.17
+nn_quantile-no_weather,26.85
+nn_quantile-no_calendar,26.17

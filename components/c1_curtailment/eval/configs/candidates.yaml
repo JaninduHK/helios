@@ -1,0 +1,68 @@
+# C1-4 (M5): learned forecasters against all baselines on the test window, and the surplus built
+# from the best ones. This is C1's MAIN surplus from 2026-12-23 (owner); `surplus` keeps the M3
+# one. Settings were chosen before the test window (model_select, model_select_intraday).
+# Chronos-2 runs day-ahead only (intraday would mean about 23,000 issues).
+# Run: make eval C=c1 CONFIG=candidates
+kind: backtest
+targets: [solar, demand]
+modes: [day_ahead, intraday]
+forecasters:
+  solar:
+    day_ahead:
+      - smart_persistence
+      - persistence
+      - hist_avg
+      - empirical_quantiles
+      - nwp_physical
+      - pucsl_dayahead
+      - gbm_quantile
+      - {name: nn_quantile, params: {hidden: 32, epochs: 8, weight_decay: 0.1}}
+      - {name: chronos2, params: &c2 {revision: 8945add6ba8ffced0e4ba5178ddda07b631a5df6, context_days: 42}}
+    intraday:
+      - smart_persistence
+      - persistence
+      - empirical_quantiles
+      - {name: gbm_quantile, params: {max_rows: 300000}}
+      - {name: nn_quantile, params: &nni {max_rows: 300000, hidden: 64, epochs: 5, weight_decay: 0.1}}
+  demand:
+    day_ahead:
+      - smart_persistence
+      - calendar_week
+      - persistence
+      - hist_avg
+      - empirical_quantiles
+      - pucsl_dayahead
+      - gbm_quantile
+      - {name: nn_quantile, params: {base: hist_avg, hidden: 32, epochs: 8, weight_decay: 0.1}}
+      - {name: chronos2, params: *c2}
+    intraday:
+      - smart_persistence
+      - persistence
+      - empirical_quantiles
+      - {name: gbm_quantile, params: {base: smart_persistence, max_rows: 300000}}
+      - {name: nn_quantile, params: {<<: *nni, base: smart_persistence}}
+quantiles: [0.1, 0.5, 0.9]
+weather_features:              # intraday frames are large: the variables the models were selected with
+  day_ahead: true
+  intraday: [shortwave_radiation, temperature_2m, cloud_cover]
+compare_to:                   # the forecasts used in M3/M4 until now
+  day_ahead: {solar: nwp_physical+cal, demand: smart_persistence+cal}
+  intraday: {solar: smart_persistence+cal, demand: smart_persistence+cal}
+seed: 42
+calibration:
+  method: cqr
+  groups: {day_ahead: [hour_local], intraday: [hour_local, lead_band]}
+  split_by: {demand: day_group}
+  lead_band_slots: [4, 8, 16]
+  min_n: 30
+  update: daily
+  window_days: 60
+  aci_gamma: 0.1
+surplus:
+  models:                     # lowest CRPS in model_select (Oct 2025 - Mar 2026), not on the test window
+    day_ahead: {solar: chronos2, demand: nn_quantile}
+    intraday: {solar: nn_quantile, demand: nn_quantile}
+  sensitivity_solar: [nwp_physical, gbm_quantile, nn_quantile]
+  event_windows:
+    rooftop_off_2025_04: [2025-04-01, 2025-04-30]
+  event_pad_days: 2

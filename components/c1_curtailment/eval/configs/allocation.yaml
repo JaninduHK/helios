@@ -1,0 +1,35 @@
+# C1-3 (M4): fair allocation methods compared. Needs `make fleet` and `make eval C=c1 CONFIG=candidates`.
+kind: allocation
+surplus_run: candidates       # main surplus since 2026-12-23 (M5 forecasts); allocation_m3 uses `surplus`
+plan_on: cut_likely           # days that get a plan: cut_likely or watch (scope.md §8 levels)
+methods: [full_shutdown, equal_pct, pro_rata_capacity, revenue_weighted, lp_fair, lp_fair_memory,
+          lp_fair_scenario]
+scenario_paths: 200           # day-ahead paths used by lp_fair_scenario and the scenario scores
+variants:                     # same methods with another fairness band
+  - {method: lp_fair, delta: 0.05, delta_mode: absolute}          # the first default, not fair
+  - {method: lp_fair, delta: 0.25, delta_mode: relative}
+  - {method: lp_fair_scenario, delta: 0.25, delta_mode: relative}
+  - {method: lp_fair_scenario, risk_ceiling: false, label: lp_fair_scenario (no 90 % rule)}
+publish: lp_fair_scenario     # owner, 2026-12-23: safest as planned, cheapest at equal safety
+equal_safety:
+  target: lp_fair_scenario    # every method's cut is scaled to the published method's not_covered_pct
+  bootstrap:                  # how sure the result is: draw weeks again, search the factor again
+    methods: [full_shutdown, equal_pct, pro_rata_capacity, revenue_weighted, lp_fair]
+    factors: [0.5, 1.7, 0.02]   # from, to, step
+    draws: 2000
+sensitivity:
+  methods: [full_shutdown, revenue_weighted, lp_fair, lp_fair_scenario]
+  fleets: [plants, plants_rooftop_heavy]
+  controllable: [0.55, 0.7]   # part of fleet capacity that obeys limits (main case: all)
+# delta, delta_mode, memory_days, r_max: defaults in config/c1.yaml `allocation`
+sweep:                        # fairness band vs lost revenue (M7 ablation: different delta)
+  absolute: [0.01, 0.02, 0.05, 0.1, 0.2]
+  relative: [0.05, 0.1, 0.25, 0.5, 1.0]
+sweep_methods: [lp_fair, lp_fair_scenario]
+risk_sweep:                   # M7 ablation: the cut sized at other risk levels (main 0.9)
+  levels: [0.7, 0.8, 0.9, 0.95]   # must be in config/c1.yaml surplus.risk_sweep
+  methods: [lp_fair_scenario, revenue_weighted, equal_pct]
+controllable_shares: [0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]   # share of national solar under control
+shortfall_diagnosis: false    # the written explanation fits the M3 forecasts only
+example_day: 2026-05-01       # Vesak
+seed: 42

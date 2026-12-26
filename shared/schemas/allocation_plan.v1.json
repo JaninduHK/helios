@@ -31,6 +31,10 @@
     "method": {
       "type": "string"
     },
+    "insufficient": {
+      "type": "boolean",
+      "description": "true = best effort: at least one slot needs a larger cut than all plants together can give (see shortfall_mw). Missing = false."
+    },
     "slots": {
       "type": "array",
       "items": {
@@ -44,6 +48,11 @@
           "required_mw": {
             "type": "number",
             "minimum": 0
+          },
+          "shortfall_mw": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Part of required_mw that the limits below cannot cover. Missing = 0."
           },
           "limits": {
             "type": "array",

@@ -1,0 +1,12 @@
+proposal,check,value,target,holds
+tails (split normal),"solar: inside P25-P75, %",53.91646296099479,50 +/- 5,yes
+tails (split normal),"solar: inside P5-P95, %",88.34095015410777,90 +/- 3,yes
+tails (split normal),"solar: inside P2-P98, %",93.61249867148474,96 +/- 3,yes
+tails (split normal),"demand: inside P25-P75, %",51.64331896551724,50 +/- 5,yes
+tails (split normal),"demand: inside P5-P95, %",87.91307471264368,90 +/- 3,yes
+tails (split normal),"demand: inside P2-P98, %",93.34141522988506,96 +/- 3,yes
+1000 scenarios,"required_mw vs 5000 draws, mean gap, MW",11.58533229691123,<= 25,yes
+1000 scenarios,"watch: same answer as 5000 draws, % of days",98.74476987447699,>= 95,yes
+1000 scenarios,"cut_likely: same answer as 5000 draws, % of days",99.581589958159,>= 95,yes
+copula link,"solar - demand inside P10-P90 (daylight), with link, %",86.0771601657987,80 +/- 3,NO
+copula link,"the same without the link, %",91.78446168562016,further from 80 than with link,yes

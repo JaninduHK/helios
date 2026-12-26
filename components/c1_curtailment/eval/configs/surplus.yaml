@@ -1,0 +1,29 @@
+# C1-2 (M3): calibrated ranges, surplus per slot, event backtests. Run: make eval C=c1 CONFIG=surplus
+kind: backtest
+targets: [solar, demand]
+modes: [day_ahead, intraday]
+forecasters:
+  solar: [smart_persistence, persistence, hist_avg, empirical_quantiles, nwp_physical, pucsl_dayahead]
+  demand: [smart_persistence, calendar_week, persistence, hist_avg, empirical_quantiles, pucsl_dayahead]
+quantiles: [0.1, 0.5, 0.9]
+weather_features: {solar: [shortwave_radiation, temperature_2m], demand: false}
+seed: 42
+calibration:
+  method: cqr                 # conformalised quantile regression, each tail separately
+  groups:                     # calibrated separately per group (fallback: all rows)
+    day_ahead: [hour_local]
+    intraday: [hour_local, lead_band]
+  split_by: {demand: day_group}   # demand: workdays and rest days (weekend/holiday/Poya) apart
+  lead_band_slots: [4, 8, 16] # intraday leads pooled: 0-1 h, 1-2 h, 2-4 h
+  min_n: 30
+  update: daily               # monthly: fixed 60-day window before each month; daily: rolling window, recalibrated every issue day
+  window_days: 60
+  aci_gamma: 0.1              # adaptive conformal step per issue day (0 = off); picked before the test window, see calibration_select
+surplus:                      # defaults in config/c1.yaml `surplus`; override here
+  models:                     # which calibrated forecasts feed the surplus (day-ahead solar: chosen in calibration_select)
+    day_ahead: {solar: nwp_physical, demand: smart_persistence}
+    intraday: {solar: smart_persistence, demand: smart_persistence}
+  sensitivity_solar: [smart_persistence, empirical_quantiles]  # report only
+  event_windows:              # extra walk-forward windows for events before the test window
+    rooftop_off_2025_04: [2025-04-01, 2025-04-30]
+  event_pad_days: 2

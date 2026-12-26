@@ -1,0 +1,88 @@
+# C1 settings shared by all experiments. Experiment-specific settings live in eval/configs/.
+# Override the data folder with env HELIOS_DATA_DIR.
+data_dir: data/data            # raw files (M0 checks); relative to repo root
+derived_dir: data/derived      # ingest tables (parquet); env HELIOS_DERIVED_DIR overrides
+
+# Data split (scope.md §3, confirmed 2026-12-17). Experiment configs may override.
+split:
+  start: 2024-01-01
+  end: 2026-11-25
+  test_from: 2026-04-01      # test holds New Year, Vesak, Poson 2026 and the Oct 2026 event
+  calib_days: 60             # calibration = 2026-01-31 .. 2026-03-31
+  refit: monthly             # walk-forward: expanding train window, recalibrate on previous 60 days
+
+# Installed solar capacity for normalising targets (scope.md §1).
+capacity:
+  anchors_mw:
+    2023-12-31: 800    # confirmed 2026-12-17: CEB digest rooftop 652 (end 2023) + ground ~148
+    2024-12-31: 1290   # confirmed 2026-12-17: CEB Statistical Digest 2024 rooftop 1141 + ground ~148 (scope.md §1)
+    2026-03-31: 2700   # PUCSL Q1 2026 (owner, 2026-12-19; was 2026-09-01)
+  between_anchors: output_envelope # from 2025-07: running max of monthly P99 solar output
+  before_rooftop_series: linear    # option (b) chosen 2026-12-17: published anchors, linear between
+  envelope_from: 2025-07-01        # first month with the PUCSL rooftop series
+  envelope_quantile: 0.99
+  rooftop_share: 0.86              # rooftop part of installed solar (brief: 83-89 %); used by the rooftop estimate
+
+# Own rooftop estimate where PUCSL has no rooftop series (scope.md §1).
+rooftop_estimate:
+  fit: [2025-07-11, 2026-03-31]    # PUCSL rooftop series used as the target of the fit
+  check: [2026-04-01, 2026-11-25]  # out-of-sample check, outage days excluded
+
+# Features and backtest timing (scope.md §2).
+timing:
+  day_ahead_issue_local: "18:00"
+  intraday_max_lead_slots: 16      # intraday issues every 15 min, scored for leads 1-16 (4 h)
+  # A dayK weather value for slot T counts as available at T - 24h*K + publish_delay (leakage rule).
+  weather_publish_delay_h: 0
+  pucsl_dayahead_available_local: "18:00"   # assumed: plan for D+1 is published by 18:00 on D
+  # From this local date the plan's "Solar" line is ground + rooftop together (found in the data:
+  # plan solar jumps from ~105 MW to ~880 MW peak on 2025-07-06). Before it the plan is grid-only.
+  pucsl_plan_includes_rooftop_from: 2025-07-06
+
+# Surplus and allocation defaults (scope.md §4-6, confirmed 2026-12-17).
+surplus:
+  risk_level: 0.9            # ablation: 0.5, 0.8, 0.95
+  must_run: {method: midday_nonsolar_p05, hours_local: [10, 14], lookback_months: 12,
+             quantile: 0.05, scale: 1.0}   # scale: ablation 0.8 / 1.2 (scope.md §6)
+  margin_mw: 100             # reserve: ADDED to the surplus (sign confirmed 2026-12-19)
+  n_scenarios: 1000          # sizes the cut (200 was off by ~35 MW vs 5000 draws, scope.md §8)
+  published_paths: 200       # whole-day paths sent to C4 (the first 200 of the draws)
+  correlation: estimate      # solar-demand error correlation: 'estimate' (calibration window) or a number
+  slot_ar1: estimate         # day-ahead lag-1 error correlation between slots: 'estimate' or a number (0 = off)
+  # Warning levels, fixed by definition (scope.md §8), never tuned on the sweep:
+  #   watch = required_mw > 0 (risk_level);  cut likely = P50 surplus > 0
+  flag_min_slots: 2          # both need this many consecutive daylight slots
+  addback_min_nmae: 2        # observed surplus adds missing rooftop back only if shortfall > this x nMAE
+  risk_sweep: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]   # flag threshold sweep (report only)
+  flag_mw_sweep: [100, 200, 300, 500]
+  flag_slots_sweep: [1, 4, 8]
+allocation:
+  method: lp_fair_scenario   # used for published plans (owner, 2026-12-23; before: lp_fair, revenue_weighted)
+  delta: 0.1                 # LP fairness band (owner, 2026-12-19; was 0.05 absolute)
+  delta_mode: relative       # relative: fraction of the plant's own capacity share; absolute: share points
+  r_max: 1.0                 # largest share of its output a plant may lose
+  memory_days: 30
+  fairness_metric: jain_lost_revenue
+
+# PUCSL energy_type -> source group used in features and plots.
+source_groups:
+  Rooftop Solar (Est.): solar_rooftop
+  Rooftop Solar: solar_rooftop
+  Solar: solar_ground
+  Ground Mounted Solar: solar_ground
+  Solar (Estimated): solar_ground
+  Wind: wind
+  NCRE Wind: wind
+  Major Hydro: hydro_major
+  Mini Hydro (Telemetered): hydro_mini
+  Mini Hydro: hydro_mini
+  Mini Hydro (Estimated): hydro_mini
+  Biomass and Waste Heat: biomass
+  NCRE: biomass
+  Coal: coal
+  Oil (CEB): oil
+  Oil (IPP): oil
+  BESS: bess                    # sign as given: negative = charging (reduces net generation)
+
+# Unusual days live in platform/ingest/events.yaml and reach C1 through the `calendar` table
+# (columns `event`, `outage`). Which ones are excluded from training: docs/scope.md §7.

@@ -1,0 +1,50 @@
+# C1-4 (M5): pick the settings of the learned forecasters BEFORE the test window. Rule fixed in
+# advance: per method and target, the variant with the lowest CRPS of the calibrated forecast.
+# The winners are copied into candidates.yaml. Run: make eval C=c1 CONFIG=model_select
+kind: calibration_select
+title: forecaster settings
+data: {test_from: 2025-10-01, end: 2026-03-31}
+targets: [solar, demand]
+modes: [day_ahead]
+forecasters:
+  solar:
+    - nwp_physical
+    - smart_persistence
+    - {name: gbm_quantile, label: gbm_direct}
+    - {name: gbm_quantile, label: gbm_base, params: {base: nwp_physical}}
+    - {name: gbm_quantile, label: gbm_base_small, params: {base: nwp_physical, max_leaf_nodes: 8, max_iter: 200}}
+    - {name: gbm_quantile, label: gbm_base_1y, params: {base: nwp_physical, train_days: 365, max_leaf_nodes: 8, max_iter: 200}}
+    - {name: nn_quantile, label: nn_base, params: {base: nwp_physical}}
+    - {name: nn_quantile, label: nn_base_small, params: {base: nwp_physical, hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: nn_quantile, label: nn_base_1y, params: {base: nwp_physical, train_days: 365, hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: nn_quantile, label: nn_direct_small, params: {hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: chronos2, label: chronos2_42d, params: &c2 {revision: 8945add6ba8ffced0e4ba5178ddda07b631a5df6}}
+    - {name: chronos2, label: chronos2_14d, params: {<<: *c2, context_days: 14}}
+    - {name: chronos2, label: chronos2_80d, params: {<<: *c2, context_days: 80}}
+  demand:
+    - smart_persistence
+    - hist_avg
+    - {name: gbm_quantile, label: gbm_direct}
+    - {name: gbm_quantile, label: gbm_base, params: {base: smart_persistence}}
+    - {name: gbm_quantile, label: gbm_histbase, params: {base: hist_avg}}
+    - {name: gbm_quantile, label: gbm_histbase_small, params: {base: hist_avg, max_leaf_nodes: 8, max_iter: 200}}
+    - {name: gbm_quantile, label: gbm_histbase_1y, params: {base: hist_avg, train_days: 365, max_leaf_nodes: 8, max_iter: 200}}
+    - {name: nn_quantile, label: nn_histbase, params: {base: hist_avg}}
+    - {name: nn_quantile, label: nn_histbase_small, params: {base: hist_avg, hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: nn_quantile, label: nn_histbase_1y, params: {base: hist_avg, train_days: 365, hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: nn_quantile, label: nn_direct_small, params: {hidden: 32, epochs: 8, weight_decay: 0.1}}
+    - {name: chronos2, label: chronos2_42d, params: *c2}
+    - {name: chronos2, label: chronos2_14d, params: {<<: *c2, context_days: 14}}
+    - {name: chronos2, label: chronos2_80d, params: {<<: *c2, context_days: 80}}
+quantiles: [0.1, 0.5, 0.9]
+weather_features: true
+seed: 42
+aci_gammas: [0.1]             # chosen in calibration_select
+calibration:
+  method: cqr
+  groups: {day_ahead: [hour_local], intraday: [hour_local, lead_band]}
+  split_by: {demand: day_group}
+  lead_band_slots: [4, 8, 16]
+  min_n: 30
+  update: daily
+  window_days: 60

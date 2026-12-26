@@ -1,0 +1,15 @@
+# Unusual grid days, Sri Lanka local dates, inclusive. Tagged in the `calendar` table.
+#   outage:      the grid itself failed or the data is unusable for demand -> left out everywhere
+#   curtailment: solar was forcibly cut (feeders, rooftop disconnection) -> recorded solar is not
+#                what the panels could have produced; C1 leaves these out of solar training/scoring
+# Confirmed by the C1 owner 2026-12-17; 2026-12-18: Poson 2026 reclassified as curtailment, and two
+# cuts found in the data and confirmed in the news added (rooftop_off_2026_04, rooftop_off_2026_08).
+events:
+  - {id: blackout_2023_12,    start: 2023-12-09, end: 2023-12-09, outage: true,  curtailment: false, note: island-wide blackout}
+  - {id: blackout_2025_02,    start: 2025-02-09, end: 2025-02-09, outage: true,  curtailment: false, note: island-wide blackout}
+  - {id: rooftop_off_2025_04, start: 2025-04-13, end: 2025-04-21, outage: true,  curtailment: true,  note: rooftop disconnection over New Year; demand unusable (rooftop is our estimate then)}
+  - {id: rooftop_off_2026_04, start: 2026-04-10, end: 2026-04-19, outage: false, curtailment: true,  note: "CEB order, rooftop >100 kW off for 10 days (FT 2026-04-10); end date approximate, data shows low rooftop 12-17 Apr"}
+  - {id: vesak_2026,          start: 2026-05-01, end: 2026-05-02, outage: false, curtailment: true,  note: Vesak, 120 feeders cut}
+  - {id: poson_2026,          start: 2026-06-29, end: 2026-06-29, outage: false, curtailment: true,  note: Poson Poya, forced cuts}
+  - {id: rooftop_off_2026_08, start: 2026-08-27, end: 2026-08-30, outage: false, curtailment: true,  note: "NSO, rooftop >300 kW off 08:00-15:00, low holiday demand"}
+  - {id: blackout_2026_10,    start: 2026-10-17, end: 2026-10-23, outage: true,  curtailment: true,  note: blackout and rooftop disconnection order}

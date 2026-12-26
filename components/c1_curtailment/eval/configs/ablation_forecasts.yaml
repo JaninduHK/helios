@@ -1,0 +1,62 @@
+# C1 M7 ablation: how much do weather and calendar inputs add to the main forecasters?
+# Each main model of the `candidates` surplus runs again with one group of inputs taken away; all
+# other settings are the same (copied from candidates.yaml). The gain table compares every copy
+# with the full model on the same rows (positive change = the copy is worse = the inputs help).
+# Settings were fixed before looking at the test window; nothing here is used to choose a model.
+#
+#   no_weather   no NWP weather forecast inputs (learned models: no `wx_` features; Chronos-2: no
+#                weather covariates). Clear-sky and recent observed solar stay: they are not
+#                weather forecasts.
+#   no_calendar  no day-type / holiday / Poya inputs (learned models: no weekday, weekend,
+#                holiday, poya, adjacent features and no same-day-type references y_calweek,
+#                y_daytype; Chronos-2: no weekend/holiday/poya covariates). Hour of day and day of
+#                year stay: they are astronomy, not the calendar.
+#   no_calendar_base   intraday demand only: also a calendar-free base forecast (persistence
+#                instead of smart_persistence, which uses the day type).
+# Run: make eval C=c1 CONFIG=ablation_forecasts
+kind: backtest
+targets: [solar, demand]
+modes: [day_ahead, intraday]
+forecasters:
+  solar:
+    day_ahead:
+      - {name: chronos2, params: &c2 {revision: 8945add6ba8ffced0e4ba5178ddda07b631a5df6, context_days: 42}}
+      - {name: chronos2, label: chronos2-no_weather,
+         params: {<<: *c2, covariates: [cs_ghi_norm, weekend, holiday, poya]}}
+      - {name: chronos2, label: chronos2-no_calendar,
+         params: {<<: *c2, covariates: [cs_ghi_norm, wx_shortwave_radiation, wx_temperature_2m,
+                                       wx_cloud_cover]}}
+    intraday:
+      - {name: nn_quantile, params: &nni {max_rows: 300000, hidden: 64, epochs: 5, weight_decay: 0.1}}
+      - {name: nn_quantile, label: nn_quantile-no_weather, params: {<<: *nni, exclude: [wx_]}}
+      - {name: nn_quantile, label: nn_quantile-no_calendar,
+         params: {<<: *nni, exclude: &nocal [weekday, weekend, holiday, poya, adjacent, y_calweek,
+                                             y_daytype]}}
+  demand:
+    day_ahead:
+      - {name: nn_quantile, params: &nnd {base: hist_avg, hidden: 32, epochs: 8, weight_decay: 0.1}}
+      - {name: nn_quantile, label: nn_quantile-no_weather, params: {<<: *nnd, exclude: [wx_]}}
+      - {name: nn_quantile, label: nn_quantile-no_calendar, params: {<<: *nnd, exclude: *nocal}}
+    intraday:
+      - {name: nn_quantile, params: &nndi {<<: *nni, base: smart_persistence}}
+      - {name: nn_quantile, label: nn_quantile-no_weather, params: {<<: *nndi, exclude: [wx_]}}
+      - {name: nn_quantile, label: nn_quantile-no_calendar, params: {<<: *nndi, exclude: *nocal}}
+      - {name: nn_quantile, label: nn_quantile-no_calendar_base,
+         params: {<<: *nndi, base: persistence, exclude: *nocal}}
+quantiles: [0.1, 0.5, 0.9]
+weather_features:              # as in candidates
+  day_ahead: true
+  intraday: [shortwave_radiation, temperature_2m, cloud_cover]
+compare_to:                    # the full models
+  day_ahead: {solar: chronos2+cal, demand: nn_quantile+cal}
+  intraday: {solar: nn_quantile+cal, demand: nn_quantile+cal}
+seed: 42
+calibration:                   # as in candidates
+  method: cqr
+  groups: {day_ahead: [hour_local], intraday: [hour_local, lead_band]}
+  split_by: {demand: day_group}
+  lead_band_slots: [4, 8, 16]
+  min_n: 30
+  update: daily
+  window_days: 60
+  aci_gamma: 0.1

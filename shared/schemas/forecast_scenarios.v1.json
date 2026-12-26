@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.local/schemas/forecast_scenarios.v1.json",
+  "title": "Whole-day forecast scenarios for a plant or the system",
+  "description": "C1 output read by C4 (scenario planning). Equally likely paths that keep the dependence between slots. Units: kW for a plant, MW for SYSTEM. Goes with the forecast.v1 message of the same issued_at, target and model_version.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "plant_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^P[0-9]{4,6}$"
+        },
+        {
+          "const": "SYSTEM"
+        }
+      ]
+    },
+    "target": {
+      "enum": [
+        "solar",
+        "demand",
+        "surplus"
+      ]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "slot_minutes": {
+      "const": 15
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start of the first slot (UTC). Value i of a path is the slot starting at start + i x 15 min."
+    },
+    "paths": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One array per scenario; all have the same length, in slot order.",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "required": [
+    "v",
+    "plant_id",
+    "target",
+    "issued_at",
+    "slot_minutes",
+    "model_version",
+    "start",
+    "paths"
+  ]
+}

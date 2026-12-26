@@ -1,0 +1,7 @@
+model,seconds
+smart_persistence,0.22
+persistence,0.2
+hist_avg,0.19
+empirical_quantiles,0.0
+nwp_physical,0.38
+pucsl_dayahead,0.09

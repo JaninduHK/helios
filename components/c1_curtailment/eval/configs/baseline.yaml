@@ -1,0 +1,11 @@
+# C1-1 baseline backtest. Run: make eval C=c1 CONFIG=baseline
+kind: backtest
+# data split comes from config/c1.yaml `split` (scope.md §3); override here with `data:` if needed
+targets: [solar, demand]
+modes: [day_ahead, intraday]
+forecasters:
+  solar: [smart_persistence, persistence, hist_avg, empirical_quantiles, nwp_physical, pucsl_dayahead]
+  demand: [smart_persistence, calendar_week, persistence, hist_avg, empirical_quantiles, pucsl_dayahead]
+quantiles: [0.1, 0.5, 0.9]
+weather_features: {solar: [shortwave_radiation, temperature_2m], demand: false}  # only nwp_physical uses weather
+seed: 42

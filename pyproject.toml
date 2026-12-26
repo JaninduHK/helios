@@ -1,0 +1,46 @@
+[project]
+name = "helios"
+version = "0.1.0"
+description = "HELIOS monorepo root (uv workspace). Packages live in shared/, platform/, components/, sim/."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["shared/helios_common", "platform/ingest", "components/c1_curtailment", "sim/fleet"]
+
+[tool.uv.sources]
+helios-common = { workspace = true }
+helios-ingest = { workspace = true }
+c1-curtailment = { workspace = true }
+helios-fleet = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-PyYAML",
+    "types-requests",
+    "pandas-stubs",
+    "jsonschema>=4.26.0",
+    "hypothesis>=6",        # property tests of the allocation LP
+    "httpx>=0.27",          # FastAPI test client (service tests)
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DTZ"]   # DTZ: forbids naive datetime.now() etc.
+
+[tool.ruff.lint.isort]
+known-first-party = ["helios_common", "helios_ingest", "helios_fleet", "c1_curtailment"]
+
+[tool.pytest.ini_options]
+addopts = "-q"  # default import mode: importlib mode would shadow stdlib `platform` with our folder
+filterwarnings = ["ignore:DatetimeIndex.dayofyear is deprecated:DeprecationWarning:pvlib", "ignore::FutureWarning:pvlib", "ignore:.*dayofyear.*"]  # pvlib 0.16 vs pandas 3
+testpaths = ["shared/helios_common/tests", "platform/ingest/tests", "components/c1_curtailment/tests", "sim/fleet/tests", "tests/contract"]
